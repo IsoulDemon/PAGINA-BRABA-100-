@@ -14,6 +14,17 @@
 <link rel="icon" type="image/png" sizes="512x512" href="android-chrome-512x512.png">
 <meta name="theme-color" content="#2D7A4F">
 
+<!-- UTMify Pixel -->
+<script src="https://cdn.utmify.com.br/scripts/utms/latest.js" data-utmify-prevent-xcod-sck data-utmify-prevent-subids async defer></script>
+<script>
+  window.pixelId = "69a9c5eff236da07a4cb1bca";
+  var a = document.createElement("script");
+  a.setAttribute("async", "");
+  a.setAttribute("defer", "");
+  a.setAttribute("src", "https://cdn.utmify.com.br/scripts/pixel/pixel.js");
+  document.head.appendChild(a);
+</script>
+
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -464,7 +475,78 @@
   .final-cta p { font-size: 1.05rem; color: var(--gray-text); margin-bottom: 40px; position: relative; z-index: 2; }
   .final-cta .hero-cta { position: relative; z-index: 2; }
 
-  /* FOOTER */
+  /* PLANOS */
+  .oferta { background: var(--off-white); }
+  .planos-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 24px; align-items: start;
+  }
+  .plano-card {
+    background: white; border-radius: 24px;
+    padding: 32px 28px;
+    border: 2px solid var(--green-soft);
+    box-shadow: var(--shadow-card);
+    position: relative;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .plano-card:hover { transform: translateY(-6px); box-shadow: 0 16px 48px rgba(45,122,79,0.15); }
+  .plano-destaque {
+    border-color: var(--green);
+    box-shadow: 0 8px 40px rgba(45,122,79,0.2);
+    transform: scale(1.04);
+  }
+  .plano-destaque:hover { transform: scale(1.04) translateY(-6px); }
+  .plano-popular {
+    position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+    background: var(--green); color: white;
+    border-radius: 20px; padding: 4px 18px;
+    font-size: 0.78rem; font-weight: 700;
+    white-space: nowrap;
+    box-shadow: 0 4px 14px rgba(45,122,79,0.3);
+  }
+  .plano-tag {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 800; font-size: 1.1rem; color: var(--dark);
+    margin-bottom: 16px;
+  }
+  .plano-price-from { font-size: 0.85rem; color: var(--gray-text); text-decoration: line-through; margin-bottom: 4px; }
+  .plano-price {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 3rem; font-weight: 800; color: var(--dark); line-height: 1;
+    margin-bottom: 4px;
+  }
+  .plano-price sup { font-size: 1.2rem; vertical-align: top; margin-top: 8px; color: var(--green); }
+  .plano-price span { font-size: 1.4rem; }
+  .plano-price-note { font-size: 0.75rem; color: var(--gray-text); margin-bottom: 24px; }
+  .plano-lista {
+    list-style: none; margin-bottom: 28px;
+    border-top: 1px solid var(--gray-light); padding-top: 20px;
+  }
+  .plano-lista li { font-size: 0.88rem; color: var(--dark); padding: 6px 0; line-height: 1.4; }
+  .plano-lista li.off { color: var(--gray-text); }
+  .btn-plano {
+    display: block; width: 100%; padding: 14px;
+    border-radius: 50px; text-align: center;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 700; font-size: 0.95rem;
+    cursor: pointer; border: none;
+    transition: all 0.25s; text-decoration: none;
+    margin-bottom: 12px;
+  }
+  .btn-basic { background: var(--green-pale); color: var(--green); border: 2px solid var(--green-soft); }
+  .btn-basic:hover { background: var(--green-soft); }
+  .btn-plus { background: var(--green); color: white; box-shadow: 0 6px 20px rgba(45,122,79,0.3); }
+  .btn-plus:hover { background: var(--green-light); transform: translateY(-2px); box-shadow: 0 10px 28px rgba(45,122,79,0.35); }
+  .btn-pro { background: var(--dark); color: white; box-shadow: 0 6px 20px rgba(26,46,34,0.25); }
+  .btn-pro:hover { background: #243D2E; transform: translateY(-2px); }
+  .plano-guarantee { text-align: center; font-size: 0.75rem; color: var(--gray-text); }
+  @media (max-width: 900px) {
+    .planos-grid { grid-template-columns: 1fr; max-width: 420px; margin: 0 auto; }
+    .plano-destaque { transform: scale(1); }
+    .plano-destaque:hover { transform: translateY(-6px); }
+  }
+
+
   footer { background: var(--dark); padding: 40px; text-align: center; }
   footer .logo-footer { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 1.3rem; color: white; display: inline-flex; align-items: center; gap: 10px; margin-bottom: 14px; }
   footer .logo-footer img { width: 32px; height: 32px; border-radius: 8px; }
@@ -501,7 +583,7 @@
     <div class="avocado-icon">🥑</div>
     Dr. Abacate
   </a>
-  <a href="montar-dieta.html" class="nav-cta">Montar minha dieta</a>
+  <a href="#oferta" class="nav-cta">Ver planos</a>
 </nav>
 
 <!-- HERO -->
@@ -514,7 +596,7 @@
       </div>
       <h1>Sua dieta personalizada em <em>menos de 2 minutos.</em></h1>
       <p>Descubra exatamente o que comer para emagrecer ou ganhar massa de forma simples, prática e calculada.</p>
-      <a href="montar-dieta.html" class="hero-cta">
+      <a href="#oferta" class="hero-cta">
         Montar minha dieta agora
         <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
       </a>
@@ -643,7 +725,7 @@
               <button class="gender-btn" onclick="selectGenderDemo(this)">♀ Feminino</button>
             </div>
           </div>
-          <a href="montar-dieta.html" class="btn-calcular">🥑 Quero minha dieta personalizada</a>
+          <a href="#oferta" class="btn-calcular">🥑 Quero minha dieta personalizada</a>
         </div>
       </div>
       <div>
@@ -706,7 +788,7 @@
     </div>
 
     <div class="sistema-cta-wrap">
-      <a href="montar-dieta.html" class="hero-cta">
+      <a href="#oferta" class="hero-cta">
         Montar minha dieta agora
         <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
       </a>
@@ -760,26 +842,74 @@
   </div>
 </section>
 
-<!-- OFERTA -->
+<!-- PLANOS -->
 <section class="oferta" id="oferta">
   <div class="container">
-    <div class="oferta-box">
-      <div class="oferta-badge">🔥 Oferta especial de lançamento</div>
-      <h2>Tenha sua dieta personalizada hoje</h2>
-      <p>Acesso imediato, atualizações inclusas e suporte para adaptar seus alimentos.</p>
-      <div class="oferta-features">
-        <div class="oferta-feat">Acesso imediato</div>
-        <div class="oferta-feat">Atualizações futuras inclusas</div>
-        <div class="oferta-feat">Método inteligente</div>
-        <div class="oferta-feat">Suporte dedicado</div>
+    <div style="text-align:center; margin-bottom:48px;">
+      <span class="section-tag">🔥 Oferta especial de lançamento</span>
+      <h2 class="section-title" style="margin:12px auto 12px;">Escolha seu plano</h2>
+      <p class="section-sub" style="margin:0 auto;">Acesso imediato após a confirmação do pagamento. Sem mensalidade.</p>
+    </div>
+    <div class="planos-grid">
+
+      <!-- BASIC -->
+      <div class="plano-card">
+        <div class="plano-tag">🥑 Basic</div>
+        <div class="plano-price-from">De R$ 49,90</div>
+        <div class="plano-price"><sup>R$</sup>19<span>,90</span></div>
+        <div class="plano-price-note">pagamento único · acesso vitalício</div>
+        <ul class="plano-lista">
+          <li>✅ Dieta personalizada completa</li>
+          <li>✅ Cálculo automático de calorias</li>
+          <li>✅ Organização por refeições</li>
+          <li>✅ Alimentos escolhidos por você</li>
+          <li>✅ Atualizações futuras inclusas</li>
+          <li class="off">❌ Ficha de treino personalizada</li>
+          <li class="off">❌ Acompanhamento profissional</li>
+        </ul>
+        <a href="montar-dieta.html" class="btn-plano btn-basic">Quero o Basic →</a>
+        <div class="plano-guarantee">🔒 Compra segura</div>
       </div>
-      <div class="price-block">
-        <div class="price-from">De R$ 49,90</div>
-        <div class="price-main"><sup>R$</sup>19<sup style="font-size:1.6rem; margin-top:16px">,90</sup></div>
-        <div class="price-note">pagamento único · acesso vitalício</div>
+
+      <!-- PLUS -->
+      <div class="plano-card plano-destaque">
+        <div class="plano-popular">⭐ Mais popular</div>
+        <div class="plano-tag">💪 Plus</div>
+        <div class="plano-price-from">De R$ 89,90</div>
+        <div class="plano-price"><sup>R$</sup>49<span>,90</span></div>
+        <div class="plano-price-note">pagamento único · acesso vitalício</div>
+        <ul class="plano-lista">
+          <li>✅ Dieta personalizada completa</li>
+          <li>✅ Cálculo automático de calorias</li>
+          <li>✅ Organização por refeições</li>
+          <li>✅ Alimentos escolhidos por você</li>
+          <li>✅ Atualizações futuras inclusas</li>
+          <li>✅ <strong>Ficha de treino personalizada</strong></li>
+          <li class="off">❌ Acompanhamento profissional</li>
+        </ul>
+        <a href="montar-dieta-plus.html" class="btn-plano btn-plus">Quero o Plus →</a>
+        <div class="plano-guarantee">🔒 Compra segura</div>
       </div>
-      <a href="montar-dieta.html" class="btn-oferta">🥑 Quero minha dieta personalizada</a>
-      <div class="oferta-guarantee">🔒 Compra segura · Satisfação garantida</div>
+
+      <!-- PRO -->
+      <div class="plano-card">
+        <div class="plano-tag">🏆 Pro</div>
+        <div class="plano-price-from">De R$ 179,90</div>
+        <div class="plano-price"><sup>R$</sup>99<span>,90</span></div>
+        <div class="plano-price-note">pagamento único · acesso vitalício</div>
+        <ul class="plano-lista">
+          <li>✅ Dieta personalizada completa</li>
+          <li>✅ Cálculo automático de calorias</li>
+          <li>✅ Organização por refeições</li>
+          <li>✅ Alimentos escolhidos por você</li>
+          <li>✅ Atualizações futuras inclusas</li>
+          <li>✅ <strong>Ficha de treino personalizada</strong></li>
+          <li>✅ <strong>Acompanhamento com profissional</strong></li>
+        </ul>
+        <a href="montar-dieta-pro.html" class="btn-plano btn-pro">Quero o Pro →</a>
+        <div class="plano-guarantee">🔒 Compra segura</div>
+      </div>
+
     </div>
   </div>
 </section>
@@ -805,7 +935,7 @@
   <div class="container">
     <h2>Seu resultado começa com<br>uma decisão.</h2>
     <p>Pare de adivinhar o que comer. Monte sua dieta agora em menos de 2 minutos.</p>
-    <a href="montar-dieta.html" class="hero-cta">
+    <a href="#oferta" class="hero-cta">
       Montar minha dieta agora
       <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
     </a>
@@ -823,6 +953,13 @@
     btn.closest('.gender-btns').querySelectorAll('.gender-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
   }
+  // Smooth scroll for anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+    });
+  });
 </script>
 </body>
 </html>
